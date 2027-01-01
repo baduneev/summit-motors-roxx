@@ -1,0 +1,12 @@
+.env*
+.data/
+.next/
+node_modules/
+output/
+outputs/
+tmp/
+scripts/
+*.zip
+*.log
+*.tsbuildinfo
+.playwright-cli/

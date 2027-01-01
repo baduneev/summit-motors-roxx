@@ -1,0 +1,155 @@
+.catalog {
+  --line: #343434;
+  --subtle: #b8b8b8;
+  --accent: var(--red, #e31837);
+  --display: var(--title, 'Bebas Neue'), Impact, sans-serif;
+  margin: 0 auto;
+  width: min(calc(100% - var(--edge,5vw) * 2), 1610px);
+  padding: clamp(36px,4vw,85px) 0 150px;
+  font: 500 14px/1.5 'Manrope Variable', sans-serif;
+  color: #f5f5f3;
+  overflow-wrap: anywhere;
+  color-scheme: dark;
+}
+.catalog * { min-width: 0; box-sizing: border-box }
+.catalog h1, .catalog h2, .catalog p { margin: 0 }
+.catalog h1, .catalog h2 { font: 400 clamp(64px,7.7vw,142px)/.92 var(--display); letter-spacing: .008em }
+.catalog h2 { font-size: clamp(40px,3.7vw,66px) }
+.catalog a { color: inherit; text-decoration: none }
+.catalog button:not(.btn) { cursor: pointer; border: none; padding: 0; background: none; font: inherit; color: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: color .2s }
+.catalog button:disabled { opacity: .4; cursor: default }
+.catalog :focus-visible { outline: 2px solid #fff; outline-offset: 4px }
+.catalog .btn { font-size: 13px }
+.catalog .cat-fine, .cat-caption, .cat-data p { color: #ababab; font-size: 12px; font-weight: 500 }
+.catalog .cat-fine { margin: 18px 0 }
+.cat-header, .cat-caption, .cat-categories, .cat-line, .cat-link h2, .cat-meta, .cat-tray, .cat-tray > div, .cat-gallery-controls, .cat-actions, .cat-resources, .cat-chips, .cat-colour, .cat-toggle { display: flex; align-items: center; gap: 20px }
+.cat-header { border-bottom: 1px solid var(--line); flex-wrap: wrap; padding: 0 0 24px; gap: 3vw }
+.cat-header h1 { margin-right: auto }
+.cat-categories { gap: clamp(18px,2vw,36px) }
+.catalog .cat-categories button { position: relative; color: #aeaeae; padding-block: 13px; font-size: 14px; font-weight: 700 }
+.catalog .cat-categories button[aria-pressed=true], .catalog .cat-categories button:hover { color: #fff }
+.cat-categories button[aria-pressed=true]::after { content:''; position:absolute; bottom:4px; left:0; width:100%; height:2px; background:var(--accent) }
+.cat-header .cat-filters-button:not(.btn) { gap: 11px; padding: 12px 21px; border:1px solid #555; font-weight: 650 }
+.cat-header .cat-filters-button:hover, .cat-header .cat-filters-button[aria-expanded=true] { background:#242424 }
+.cat-filters { display:grid; grid-template-columns: repeat(5,minmax(0,1fr)) auto; gap:14px; margin: 24px 0 }
+.cat-select { display:block; position:relative }
+.cat-select select, .cat-filters input { width:100%; min-height:44px; appearance:none; border:1px solid #444; border-radius:0; color:#eee; font:inherit; padding:11px 30px 11px 13px; background:#151515 }
+.cat-select select { cursor:pointer }
+.cat-select svg { position:absolute; pointer-events:none; right:11px; top:50%; transform:translateY(-50%) }
+.cat-filters input { padding-right:8px }
+.cat-caption { justify-content:space-between; margin:17px 0 30px; align-items:baseline }
+.cat-caption span:first-child { color:#eee; font-weight:700; white-space:nowrap; flex-shrink:0 }
+.cat-grid { display:grid; grid-template-columns:repeat(3,1fr); column-gap:clamp(20px,2vw,38px); row-gap:clamp(42px,5vw,84px) }
+.cat-link { display:block }
+.cat-image { overflow:hidden; position:relative; aspect-ratio:1.51; background:#171717 }
+.cat-image img, .cat-stage img, .cat-choice img { display:block; width:100%; height:100%; object-fit:cover }
+.cat-image img { position:absolute; inset:0; transition:transform .85s cubic-bezier(.2,.65,.2,1), opacity .5s ease }
+.cat-image img + img { opacity:0 }
+@media (hover:hover) {
+  .cat-link:hover img { transform:scale(1.04) }
+  .cat-link:hover img + img { opacity:1 }
+  .cat-link:hover h2 svg { color:var(--accent); transform:translate(3px,-3px) }
+}
+.cat-meta { text-transform:uppercase; font-size:clamp(10px,.78vw,13px); font-weight:650; letter-spacing:.095em; color:var(--subtle); gap:10px; flex-wrap:wrap; line-height:1.2 }
+.cat-link .cat-meta { margin:23px 0 12px }
+.cat-meta i { width:3px; height:3px; background:#777; border-radius:50% }
+.cat-link h2 { justify-content:space-between }
+.cat-link h2 svg { width:30px; height:30px; transition:transform .2s,color .2s }
+.cat-line { justify-content:space-between; border-top:1px solid var(--line); min-height:52px; gap:8px }
+.cat-grid .cat-line { margin-top:15px; font-size:clamp(12px,1vw,15px); color:#ddd }
+.cat-line button[aria-pressed=true]:not(.btn), .cat-line button:not(.btn):hover, .cat-resources a:hover, .cat-back:hover { color:#ff536c }
+.cat-line button:not(.btn) { min-height:42px; font-size:13px; font-weight:700; color:#eee }
+.cat-empty { display:grid; justify-items:start; gap:25px; padding-block:80px }
+.cat-tray { position:sticky; bottom:20px; z-index:5; width:fit-content; max-width:100%; margin: 44px auto -40px; padding:10px 10px 10px 26px; background:#1c1c1c; box-shadow:0 8px 32px #0009; border:1px solid #3a3a3a; gap:28px }
+.cat-tray > div { flex-wrap:wrap; gap:18px }
+.cat-tray .btn { flex-shrink:0 }
+.cat-detail { padding-top:30px }
+.cat-back,.cat-resources a { display:inline-flex; gap:9px; align-items:center; font-size:13px; font-weight:650 }
+.cat-back { min-height:40px; margin-bottom:24px }
+.cat-spread, .cat-data { display:grid; grid-template-columns:1.42fr 1fr; gap:clamp(32px,5vw,110px); align-items:start }
+.cat-gallery { position:sticky; top:25px }
+.cat-stage { position:relative; background:#171717; aspect-ratio:1.51; overflow:hidden }
+.cat-stage img { animation:cat-enter .5s ease-out both }
+@keyframes cat-enter { from { opacity:.4; transform:scale(1.015) } }
+.cat-stage > div { position:absolute; right:18px; bottom:18px; display:flex; gap:5px }
+.cat-stage button:not(.btn), .cat-choice button:not(.btn) { width:44px; height:44px; background:#080808cc; border:1px solid #ffffff44 }
+.cat-stage button:not(.btn):hover, .cat-choice button:not(.btn):hover { background:#080808 }
+.cat-gallery-controls { justify-content:space-between; margin:12px 0 23px }
+.cat-gallery-controls span { font-size:12px; font-weight:700; color:var(--subtle); letter-spacing:.13em }
+.cat-gallery .btn { width:fit-content }
+.cat-info h1 { margin:14px 0 }
+.cat-info p { line-height:1.65; color:var(--subtle); max-width:65ch }
+.cat-variants { margin:25px 0; border-bottom:1px solid var(--line) }
+.cat-variants button:not(.btn) { width:100%; justify-content:space-between; border-top:1px solid var(--line); padding:15px 0; text-align:left; gap:12px }
+.cat-variants button::before { content:''; width:14px; height:14px; border-radius:50%; border:1px solid #666; box-sizing:border-box; flex-shrink:0 }
+.cat-variants button[aria-pressed=true]::before { border-color:var(--accent); background:var(--accent); box-shadow:inset 0 0 0 3px #080808 }
+.cat-variants strong { margin-left:auto; text-align:right }
+.cat-colour { justify-content:space-between; color:var(--subtle) }
+.cat-colour strong { color:#fff }
+.cat-chips { gap:15px; margin:18px 4px 30px; flex-wrap:wrap }
+.cat-chips button:not(.btn) { height:33px; width:33px; border-radius:50%; border:1px solid #ffffff35; background:var(--paint); box-shadow:inset 0 -8px 9px #0003; transition:transform .24s }
+.cat-chips button[aria-pressed=true] { outline:1px solid #fff; outline-offset:4px }
+.cat-chips button:hover { transform:scale(1.08) }
+.cat-actions { gap:10px; flex-wrap:wrap }
+.cat-actions .btn { flex:1 1 auto; padding-inline:16px }
+.cat-resources { gap:24px; flex-wrap:wrap }
+.cat-data { margin-top:clamp(56px,7vw,120px); padding-top:45px; border-top:1px solid var(--line); grid-template-columns:1fr 1fr }
+.cat-data p { margin-bottom:23px }
+.cat-data h2 { margin-bottom:26px }
+.cat-data .cat-line { padding-block:14px }
+.cat-data .cat-line span { color:#ccc }
+.cat-data .cat-line strong { text-align:right }
+.cat-toggle { gap:8px }
+.cat-toggle input { accent-color:var(--accent); height:17px; width:17px }
+.cat-compare { margin-top:32px }
+.cat-table { display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); gap:3vw }
+.cat-choice { position:relative }
+.cat-choice img { height:auto; aspect-ratio:1.51 }
+.cat-choice button:not(.btn) { position:absolute; top:10px; right:10px; width:32px; height:32px }
+.cat-choice .cat-select { margin:15px 0 }
+.cat-choice select { font:400 clamp(28px,3vw,48px)/1 var(--display); background:#080808; border:0; padding-left:0 }
+.cat-choice select option { font:500 16px 'Manrope Variable',sans-serif }
+.cat-row { padding:19px 0; border-top:1px solid var(--line); font-size:clamp(14px,1.25vw,20px) }
+.cat-row strong { display:block; color:#aaa; font-size:12px; margin-bottom:8px }
+.cat-row[data-diff=true] strong::before { content:''; display:inline-block; width:3px; height:11px; background:var(--accent); margin-right:8px; vertical-align:middle }
+.cat-row:not([data-diff=true]) { color:var(--subtle) }
+.cat-row + .cat-table { margin-top:25px }
+@media(max-width:1100px) {
+  .cat-grid { grid-template-columns:1fr 1fr }
+  .cat-spread { grid-template-columns:1.1fr 1fr }
+  .cat-filters { grid-template-columns:1fr 1fr 1fr }
+}
+@media(max-width:820px) {
+  .cat-spread, .cat-data { grid-template-columns:1fr }
+  .cat-gallery { position:static }
+  .cat-actions { position:sticky; bottom:0; z-index:2; padding:12px 0; background:#080808 }
+  .cat-header { gap:12px 20px; padding-bottom:14px }
+  .cat-header h1 { width:100% }
+  .cat-header .cat-filters-button:not(.btn) { margin-left:auto; font-size:12px; padding:10px }
+  .cat-caption { flex-direction:column; gap:8px }
+  .cat-categories { gap:16px }
+  .catalog .cat-categories button { font-size:13px }
+  .cat-choice .cat-select { margin:5px 0 }
+  .cat-choice select { font:700 13px/1.3 'Manrope Variable',sans-serif; padding-right:15px; text-overflow:ellipsis }
+  .cat-choice .cat-select svg { right:0; width:12px }
+  .cat-choice button:not(.btn) { top:0; right:0; width:28px; height:28px }
+  .cat-table .btn { padding:8px; font-size:12px }
+  .cat-table { gap:10px }
+  .cat-row { font-size:13px }
+}
+@media(max-width:670px) {
+  .cat-grid { grid-template-columns:minmax(0,1fr) }
+  .cat-filters { grid-template-columns:1fr 1fr; gap:10px }
+  .cat-tray { padding:12px; gap:12px; flex-direction:column; width:100% }
+  .cat-tray > div { gap:12px; font-size:11px }
+  .cat-tray .btn { width:100% }
+  .cat-tray button:not(.btn) { gap:3px; min-height:28px }
+  .cat-actions .btn { padding:8px 10px; font-size:12px }
+  .cat-grid .cat-line { font-size:14px }
+  .cat-header { gap:12px }
+  .cat-row { padding:14px 0; font-size:12px }
+  .cat-choice button:not(.btn) { position:static; width:100%; border:none; height:30px; margin-bottom:12px; background:#191919 }
+}
+@media(prefers-reduced-motion:reduce) {
+  .catalog *, .catalog *::before, .catalog *::after { animation:none!important; transition:none!important }
+}

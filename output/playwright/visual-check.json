@@ -1,0 +1,22 @@
+{
+  "hero": {
+    "meanAbsoluteChannelError": 0.067,
+    "percentOfPixelsWithMeanChannelErrorAbove10": 0.005
+  },
+  "wheel": {
+    "meanAbsoluteChannelError": 0.004,
+    "percentOfPixelsWithMeanChannelErrorAbove10": 0.007
+  },
+  "wire": {
+    "meanAbsoluteChannelError": 0.141,
+    "percentOfPixelsWithMeanChannelErrorAbove10": 0.216
+  },
+  "cockpit": {
+    "meanAbsoluteChannelError": 0.021,
+    "percentOfPixelsWithMeanChannelErrorAbove10": 0.003
+  },
+  "sunset": {
+    "meanAbsoluteChannelError": 0.003,
+    "percentOfPixelsWithMeanChannelErrorAbove10": 0.008
+  }
+}

@@ -1,0 +1,560 @@
+.sheet {
+  background: #131415;
+  color: white;
+  padding: 70px clamp(22px, 4vw, 60px);
+  margin: 0 0 0 auto;
+  width: min(565px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: none;
+  animation: enter 0.38s ease-out;
+  border: none;
+  border-left: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+.sheet::backdrop {
+  background: #000a;
+}
+.sheet .close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 38px;
+  height: 38px;
+}
+.sheet h2,
+.util h1,
+.loan h2 {
+  font: 400 clamp(42px, 4vw, 74px)/1 var(--title);
+  margin: 20px 0 30px;
+}
+.sheet p {
+  margin-bottom: 24px;
+}
+.sheet form,
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 14px;
+}
+.sheet label,
+.formgrid label {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.sheet :is(input, textarea, select),
+.formgrid :is(input, select) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 46px;
+  border: 1px solid #ffffff42;
+  background: #090a0b;
+  padding: 10px 12px;
+  border-radius: 3px;
+  margin-top: 8px;
+  font-size: 15px;
+}
+.wide {
+  grid-column: 1/-1;
+}
+.sheet small,
+.util p,
+footer {
+  color: #bcbcbc;
+  line-height: 1.6;
+}
+.error {
+  color: #ff8f93;
+  font-size: 14px;
+}
+.sheet.menu {
+  width: min(435px, 100%);
+}
+.menu .brand {
+  margin-bottom: 36px;
+}
+.menu > a:not(.brand) {
+  justify-content: space-between;
+  font-size: 24px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+.menu > a:hover,
+footer a:hover {
+  color: #fa3551;
+}
+.menu .btn {
+  margin-top: 30px;
+  width: 100%;
+}
+.util {
+  width: min(90%, 1370px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6vw;
+  min-height: calc(100svh - 230px);
+  padding: 60px 0;
+}
+.util h1 {
+  font-size: clamp(60px, 6vw, 100px);
+}
+.util section {
+  min-width: 0;
+}
+.loan {
+  background: #171717;
+  padding: clamp(24px, 3vw, 55px);
+  border-top: 3px solid var(--red);
+}
+.loan > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.loan p,
+.contact-page p,
+.contact-page a {
+  margin: 20px 0;
+  font-size: 15px;
+}
+.loan h2 {
+  margin-top: 0;
+}
+.loan > .btn {
+  width: 100%;
+}
+.contact-page a,
+.contact-page p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.contact-page .buttons {
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.contact-page img,
+.contact-page iframe {
+  width: 100%;
+  aspect-ratio: 1.15;
+  object-fit: cover;
+  border: 0;
+}
+footer {
+  padding: 44px var(--edge);
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+footer .brand {
+  margin-right: 30px;
+}
+@keyframes enter {
+  from {
+    transform: translateX(100%);
+  }
+}
+@media (max-width: 1080px) {
+  .nav nav {
+    gap: 18px;
+  }
+  .actions {
+    gap: 18px;
+  }
+  .copy .btn {
+    padding: 0 1.1vw;
+    gap: 7px;
+  }
+  .copy .primary svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .nav nav {
+    display: none;
+  }
+  .util {
+    grid-template-columns: 100%;
+    gap: 40px;
+  }
+  footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+  }
+}
+@media (max-width: 850px), (max-aspect-ratio: 6/5) {
+  .stage {
+    height: 100svh;
+  }
+  .nav.overlay {
+    height: 76px;
+  }
+  .nav .btn.outline {
+    font-size: 12px;
+    padding: 0 14px;
+    min-height: 36px;
+  }
+  .nav .btn svg {
+    display: none;
+  }
+  .monument {
+    font-size: 34vw;
+    left: 49%;
+    top: 34%;
+    transform: translateX(-50%) scaleY(1.42);
+    transform-origin: center top;
+  }
+  .studio,
+  .mountain {
+    background-size: cover;
+    background-position: 64% center;
+  }
+  .shade,
+  .c4 .shade,
+  .c2 .shade,
+  .c5 .shade,
+  .c6 .shade {
+    background: linear-gradient(
+      #000b,
+      transparent 45%,
+      transparent 66%,
+      #020303f5 93%
+    );
+  }
+  .stage .copy {
+    top: 0;
+    transform: none;
+    width: 90%;
+    height: 100%;
+    text-align: center;
+    padding-top: clamp(90px, 13svh, 155px);
+    pointer-events: none;
+  }
+  .copy .eyebrow {
+    justify-content: center;
+    font-size: 11px;
+    gap: 10px;
+  }
+  .copy .eyebrow:before,
+  .copy .eyebrow:after {
+    content: "";
+    height: 2px;
+    width: 24px;
+    background: var(--red);
+  }
+  .copy .tagline {
+    font-size: clamp(11px, 2.9vw, 15px);
+  }
+  .copy h1,
+  .alternate .copy h1 {
+    font-size: min(17vw, 10.5svh);
+    margin: 0.18em 0 0.09em;
+  }
+  .copy.feature h1 {
+    font-size: min(11.4vw, 6.4svh);
+    max-width: 12em;
+    margin: 0.3em auto 0.2em;
+  }
+  .copy .buttons {
+    position: absolute;
+    bottom: 16%;
+    left: 0;
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+    pointer-events: auto;
+  }
+  .copy .btn {
+    min-height: 48px;
+    font-size: 13px;
+    flex: 1;
+    max-width: 212px;
+    padding: 0 5px;
+    gap: 9px;
+  }
+  .copy .primary svg:last-child {
+    display: none;
+  }
+  .stage.c6 .btn svg {
+    display: none;
+  }
+  .deck {
+    bottom: 5%;
+  }
+  .pager {
+    gap: 9px;
+    font-size: 14px;
+  }
+  .pager strong {
+    margin-left: 6px;
+  }
+  .pager span {
+    width: 8vw;
+  }
+  .pager .circle {
+    width: 38px;
+    height: 38px;
+  }
+  .sound b,
+  .sound:after {
+    display: none;
+  }
+  .tools {
+    gap: 17px;
+  }
+  .scroll {
+    font-size: 0;
+    gap: 0;
+  }
+  .stage .copy p {
+    margin: 10px auto;
+    max-width: 27em;
+    font-size: 14px;
+  }
+  .copy .inline {
+    justify-content: center;
+    pointer-events: auto;
+    font-size: 14px;
+  }
+  .site .mobile-book {
+    display: flex;
+    position: absolute;
+    bottom: 16%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-height: 42px;
+  }
+  .specs {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px 3px;
+    font-size: 11px;
+    margin: 14px 0 0;
+  }
+  .specs strong {
+    font-size: 13px;
+  }
+  .c2 .shade,
+  .c4 .shade {
+    background: linear-gradient(#000e, #0008 33%, transparent 52%, #000c);
+  }
+  .popup {
+    left: 5vw;
+    bottom: 23%;
+    width: 90%;
+    padding: 12px 16px;
+  }
+  .poster img {
+    width: 100%;
+    height: 60%;
+    top: 23%;
+    object-fit: contain;
+    mask-image: linear-gradient(transparent, #000 30%, #000 75%, transparent);
+  }
+  .static {
+    top: 72%;
+    font-size: 10px;
+  }
+}
+@media (max-width: 540px) {
+  .brand svg {
+    width: 37px;
+  }
+  .brand span {
+    font-size: 17px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .actions {
+    gap: 14px;
+  }
+  .nav .btn.outline {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+  .nav {
+    height: 76px;
+  }
+  .site .hamb {
+    width: 24px;
+  }
+  .monument {
+    top: 35%;
+    font-size: 35vw;
+    transform: translateX(-50%) scaleY(1.72);
+  }
+  .stage .copy {
+    padding-top: 15svh;
+  }
+  .copy h1 {
+    font-size: 18.3vw;
+  }
+  .copy.feature h1 {
+    font-size: 11vw;
+  }
+  .stage .copy p {
+    font-size: 13px;
+  }
+  .sheet form,
+  .formgrid {
+    gap: 15px 9px;
+  }
+  .sheet input,
+  .sheet select,
+  .sheet textarea {
+    font-size: 16px !important;
+    padding: 9px 6px !important;
+  }
+  .sheet label,
+  .formgrid label {
+    font-size: 12px;
+  }
+  .loan > div {
+    font-size: 13px;
+  }
+}
+@media (max-height: 650px) and (orientation: landscape) {
+  .nav.overlay {
+    height: 60px;
+  }
+  .deck {
+    bottom: 2%;
+  }
+  .pager .circle {
+    width: 34px;
+    height: 34px;
+  }
+  .copy .buttons {
+    margin-top: 16px;
+  }
+  .copy .btn {
+    min-height: 39px;
+  }
+  .stage .copy {
+    padding-top: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: left;
+    height: auto;
+    width: 37vw;
+  }
+  .copy .eyebrow {
+    justify-content: flex-start;
+  }
+  .copy .eyebrow:after {
+    display: none;
+  }
+  .copy h1,
+  .copy.feature h1 {
+    font-size: 7vw;
+  }
+  .copy .buttons {
+    position: static;
+    display: grid;
+    justify-content: start;
+  }
+  .copy .btn {
+    font-size: 11px;
+    padding: 0 9px;
+  }
+  .copy .tagline,
+  .copy .eyebrow {
+    font-size: 9px;
+  }
+  .copy .inline {
+    justify-content: flex-start;
+  }
+  .monument {
+    font-size: 24vw;
+    left: 62%;
+    top: 15%;
+    transform: translateX(-50%);
+  }
+  .specs {
+    gap: 4px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .specs strong {
+    font-size: 12px;
+  }
+  .site .mobile-book {
+    display: none;
+  }
+}
+.immersive .nav {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.stage .copy {
+  pointer-events: none;
+}
+.copy a,
+.copy button {
+  pointer-events: auto;
+}
+.copy h1 {
+  word-spacing: 0.048em;
+}
+@media (max-width: 540px) {
+  .pager span,
+  .pager small {
+    display: none;
+  }
+  .pager strong {
+    margin-left: 2px;
+  }
+  .tools {
+    gap: 14px;
+  }
+  .pager {
+    gap: 6px;
+  }
+  .monument {
+    font-size: 33vw;
+    left: 50%;
+  }
+}
+@media (min-width: 541px) and (max-aspect-ratio: 6/5) {
+  .stage .copy {
+    padding-top: 10svh;
+  }
+  .copy h1 {
+    font-size: 8svh;
+  }
+  .monument {
+    top: 26%;
+    font-size: 32vw;
+  }
+}
+@media (min-width: 1081px) and (max-width: 1280px) {
+  .copy .btn {
+    padding: 0 1vw;
+    gap: 7px;
+  }
+}
+@media (orientation: landscape) and (max-width: 850px) {
+  .stage .copy {
+    padding-top: 0;
+  }
+  .stage .copy .btn {
+    max-width: 155px;
+  }
+}
+.copy .primary{transition:translate .16s ease,transform .25s,background .2s}.stage{overflow:clip}
